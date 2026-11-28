@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Functional Analysis &amp; User Guide</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+    @page {
+      size: A4 portrait;
+      margin: 18mm 14mm 18mm 14mm;
+      @bottom-right {
+        content: "Page " counter(page);
+        font-family: 'Inter', sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+      }
+      @bottom-left {
+        content: "Siemens Energy HackSTEM Challenge • Functional Analysis & User Guide";
+        font-family: 'Inter', sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.55;
+      color: #1e293b;
+      background-color: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Cover Page */
+    .cover {
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 90vh;
+      padding: 40px 20px;
+    }
+
+    .badge-k8s {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: #e0f2fe;
+      color: #0369a1;
+      font-weight: 700;
+      font-size: 9pt;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 24px;
+    }
+
+    .cover h1 {
+      font-size: 28pt;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #0f172a;
+      margin: 0 0 16px 0;
+    }
+
+    .cover h1 span {
+      color: #326ce5;
+    }
+
+    .cover .subtitle {
+      font-size: 14pt;
+      font-weight: 400;
+      color: #475569;
+      margin-bottom: 40px;
+      line-height: 1.4;
+    }
+
+    .cover-meta {
+      border-top: 2px solid #e2e8f0;
+      padding-top: 24px;
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .meta-item {
+      font-size: 9.5pt;
+    }
+
+    .meta-label {
+      color: #64748b;
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 8pt;
+      letter-spacing: 0.05em;
+    }
+
+    .meta-val {
+      color: #0f172a;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Headings */
+    h2 {
+      font-size: 16pt;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+      margin-top: 28px;
+      margin-bottom: 14px;
+      page-break-after: avoid;
+    }
+
+    .section-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-top: 30px;
+      margin-bottom: 20px;
+      page-break-after: avoid;
+    }
+
+    .section-banner h2 {
+      color: #ffffff;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font-size: 16pt;
+    }
+
+    .section-banner p {
+      color: #93c5fd;
+      margin: 4px 0 0 0;
+      font-size: 9pt;
+    }
+
+    h3 {
+      font-size: 12pt;
+      font-weight: 600;
+      color: #1e3a8a;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      page-break-after: avoid;
+    }
+
+    h4 {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    ul, ol {
+      margin-top: 0;
+      margin-bottom: 12px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    /* Code & Terminal Blocks */
+    pre {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8pt;
+      line-height: 1.45;
+      padding: 12px 14px;
+      border-radius: 6px;
+      border-left: 4px solid #38bdf8;
+      margin: 10px 0 14px 0;
+      page-break-inside: avoid;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      white-space: pre-wrap !important;
+      word-wrap: break-word !important;
+      word-break: break-all !important;
+      overflow-wrap: anywhere !important;
+      overflow: visible !important;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 5px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+    }
+
+    pre code {
+      background-color: transparent;
+      color: inherit;
+      padding: 0;
+      border: none;
+      font-size: inherit;
+      white-space: pre-wrap !important;
+      word-break: break-all !important;
+      overflow-wrap: anywhere !important;
+    }
+
+    /* Semantic Alert Boxes */
+    .alert {
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 14px 0;
+      font-size: 9pt;
+      page-break-inside: avoid;
+      border-left: 4px solid;
+    }
+
+    .alert-warning {
+      background-color: #fffbeb;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .alert-important {
+      background-color: #fef2f2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .alert-note {
+      background-color: #f0f9ff;
+      border-color: #0284c7;
+      color: #075985;
+    }
+
+    .alert-caution {
+      background-color: #fef2f2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .alert-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      font-size: 8pt;
+      letter-spacing: 0.05em;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 8.6pt;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #1e293b;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    /* ASCII Diagrams */
+    .diagram-box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.2pt;
+      line-height: 1.35;
+      color: #0f172a;
+      margin: 12px 0;
+      page-break-inside: avoid;
+      white-space: pre;
+      overflow: visible !important;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    /* Table of Contents */
+    .toc {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 18px 24px;
+      margin-bottom: 20px;
+      page-break-after: always;
+      font-size: 9pt;
+    }
+
+    .toc h2 {
+      margin-top: 0;
+      font-size: 14pt;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .toc-item {
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+
+    .toc-sublist {
+      list-style: none;
+      padding-left: 18px;
+      margin-top: 3px;
+      margin-bottom: 6px;
+    }
+
+    .toc-subitem {
+      font-weight: 400;
+      color: #475569;
+      margin-bottom: 2.5px;
+      line-height: 1.4;
+    }
+
+    .toc a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    @media print {
+      * {
+        overflow: visible !important;
+        overflow-x: visible !important;
+      }
+      ::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+      }
+    }
+    </style>
+</head>
+<body>
+
+  <!-- COVER PAGE -->
+  <div class="cover">
+    <div class="badge-k8s">Siemens Energy HackSTEM Series • Operational Manual</div>
+    <h1>Functional Analysis &amp; <span>Field User Guide</span></h1>
+    <div class="subtitle">
+      Standard Operating Procedures, Persona Workflows, Role-Based Maintenance Scenarios, and Mobile Screen Guide for Wind-Farm Field Safety Operations
+    </div>
+
+    <div class="cover-meta">
+      <div class="meta-item">
+        <div class="meta-label">Target User Personas</div>
+        <div class="meta-val">Site Technicians ("Alex") &amp; Site Managers ("Elena")</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Operational Scenarios Covered</div>
+        <div class="meta-val">6 Standard Wind-Turbine Maintenance &amp; Crane Tasks</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Decision Output States</div>
+        <div class="meta-val">GO (Emerald) • DELAY (Amber) • NO-GO (Crimson)</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Planning &amp; Rescheduling</div>
+        <div class="meta-val">AI Risk Briefing &amp; What-If Offset Explorer (+3h/+6h/+12h)</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Field Connectivity Mode</div>
+        <div class="meta-val">Automatic Offline Cache Fallback with Timestamp Banner</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Supported UI Languages</div>
+        <div class="meta-val">English (EN Default) • Español (ES) • Deutsch (DE)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <h2>General Index</h2>
+    <ul class="toc-list">
+      <li class="toc-item"><a href="#fsec-1">1. Introduction &amp; Operational Purpose</a>
+        <ul class="toc-sublist">
+          <li class="toc-subitem"><a href="#fsec-1-1">1.1 Mission-Critical Field Decision Support</a></li>
+          <li class="toc-subitem"><a href="#fsec-1-2">1.2 User Personas &amp; Field Responsibilities</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a href="#fsec-2">2. Section 1: Operational Tasks &amp; Safety Decision States</a>
+        <ul class="toc-sublist">
+          <li class="toc-subitem"><a href="#fsec-2-1">2.1 Six Standard Siemens Energy Maintenance Scenarios</a></li>
+          <li class="toc-subitem"><a href="#fsec-2-2">2.2 Operational Decision States: GO, DELAY, and NO-GO</a></li>
+          <li class="toc-subitem"><a href="#fsec-2-3">2.3 Field Safety Alerts &amp; Compliance Rules</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a href="#fsec-3">3. Section 2: Mobile Application Screens &amp; User Experience</a>
+        <ul class="toc-sublist">
+          <li class="toc-subitem"><a href="#fsec-3-1">3.1 Screen 1: Park Header, Connectivity Badge &amp; Language Switcher</a></li>
+          <li class="toc-subitem"><a href="#fsec-3-2">3.2 Screen 2: Role Switcher &amp; Task Selection Deck</a></li>
+          <li class="toc-subitem"><a href="#fsec-3-3">3.3 Screen 3: Safety Decision Banner, Hazards &amp; AI Briefing</a></li>
+          <li class="toc-subitem"><a href="#fsec-3-4">3.4 Screen 4: Interactive "What-If" Schedule Explorer</a></li>
+          <li class="toc-subitem"><a href="#fsec-3-5">3.5 Screen 5: Offline Mode &amp; Cached Forecast Banner</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a href="#fsec-4">4. Section 3: Standard Operating Procedure (Step-by-Step Workflow)</a>
+        <ul class="toc-sublist">
+          <li class="toc-subitem"><a href="#fsec-4-1">4.1 Pre-Climb Workflow for Site Technicians</a></li>
+          <li class="toc-subitem"><a href="#fsec-4-2">4.2 Crane Dispatch &amp; What-If Workflow for Site Managers</a></li>
+          <li class="toc-subitem"><a href="#fsec-4-3">4.3 Troubleshooting &amp; Field FAQ</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 1. INTRODUCTION & PERSONAS -->
+  <h2 id="fsec-1">1. Introduction &amp; Operational Purpose</h2>
+  <p>
+    This functional manual defines the operational workflows, user personas, task profiles, and screen-by-screen user guide for the <strong>AI-Powered Field Safety Assistant</strong>. The application empowers onshore and offshore wind-farm personnel to turn complex multi-horizon weather telemetry into immediate, unambiguous safety decisions.
+  </p>
+
+  <h3 id="fsec-1-1">1.1 Mission-Critical Field Decision Support</h3>
+  <div class="alert alert-note">
+    <div class="alert-title">The Field Technician's Question</div>
+    Before ascending a 100-meter turbine tower or authorizing a heavy crane lift, every operator must verify: <strong>"Can I safely perform this task, at this place, at this time?"</strong>
+  </div>
+
+  <h3 id="fsec-1-2">1.2 User Personas &amp; Field Responsibilities</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Persona</th>
+        <th>Role &amp; Environment</th>
+        <th>Operational Pain Points Solved</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Site Technician ("Alex")</strong></td>
+        <td>Field specialist performing blade repairs, composite curing, and tower/nacelle inspections at height.</td>
+        <td>Eliminates manual chart reading on small screens under sunlight glare; guarantees a contiguous safe window before starting multi-hour tasks.</td>
+      </tr>
+      <tr>
+        <td><strong>Site Manager ("Elena")</strong></td>
+        <td>Wind park coordinator managing crane dispatch, major overhauls, and multi-crew site access permits.</td>
+        <td>Prevents expensive abortive crane mobilizations by comparing <code>+3h</code>, <code>+6h</code>, and <code>+12h</code> schedule alternatives via the What-If Explorer.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 1: OPERATIONAL TASKS -->
+  <div class="page-break"></div>
+  <div class="section-banner">
+    <h2 id="fsec-2">2. Section 1: Operational Tasks &amp; Safety Decision States</h2>
+    <p>Detailed breakdown of the 6 standard maintenance scenarios and their deterministic decision outputs.</p>
+  </div>
+
+  <h3 id="fsec-2-1">2.1 Six Standard Siemens Energy Maintenance Scenarios</h3>
+  <div class="diagram-box">+-----------------------------------------------------------------------------------+
+|                     OPERATIONAL MAINTENANCE TASKS BREAKDOWN                       |
++-----------------------------------------------------------------------------------+
+|                                                                                   |
+|  SITE TECHNICIAN SCENARIOS:                                                       |
+|  [1] Blade Delamination Repair (3h Continuous Window)                             |
+|      - Critical Limits: Wind &lt;= 10 m/s | Gusts &lt;= 12 m/s | Humidity &lt;= 85%        |
+|      - Lightning &lt; 5% | Precipitation &lt; 1.0 mm/h | Temp: 5°C to 35°C              |
+|                                                                                   |
+|  [2] Blade Replacement (5h Continuous Window)                                     |
+|      - Critical Limits: Wind &lt;= 8 m/s  | Gusts &lt;= 10 m/s | Precipitation: 0 mm/h  |
+|      - Lightning &lt; 2% | High crane &amp; rotor alignment sensitivity                  |
+|                                                                                   |
+|  [3] Tower / Nacelle Inspection (2h Continuous Window)                            |
+|      - Critical Limits: Wind &lt;= 12 m/s | Gusts &lt;= 15 m/s | Lightning &lt; 5%         |
+|      - Precipitation &lt; 2.0 mm/h | Internal/external climb safety                  |
+|                                                                                   |
+|  SITE MANAGER SCENARIOS:                                                          |
+|  [4] Crane Operation (4h Continuous Window)                                       |
+|      - Critical Limits: Wind &lt;= 9 m/s  | Gusts &lt;= 11 m/s | Lightning &lt; 1%         |
+|      - Precipitation &lt; 0.5 mm/h | Zero tolerance for electrical storm risk        |
+|                                                                                   |
+|  [5] Major Corrective Maintenance (5h Continuous Window)                          |
+|      - Critical Limits: Wind &lt;= 10 m/s | Gusts &lt;= 12 m/s | Lightning &lt; 3%         |
+|      - Precipitation &lt; 1.0 mm/h | Extended multi-crew nacelle open-hatch work     |
+|                                                                                   |
+|  [6] Site Access Authorization (1h+ Working Period Window)                        |
+|      - Critical Limits: Wind &lt;= 15 m/s | Gusts &lt;= 18 m/s | Lightning &lt; 10%        |
+|      - Precipitation &lt; 5.0 mm/h | Park road &amp; perimeter access control            |
++-----------------------------------------------------------------------------------+</div>
+
+  <h3 id="fsec-2-2">2.2 Operational Decision States: GO, DELAY, and NO-GO</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Decision Badge</th>
+        <th>Color Code</th>
+        <th>Condition Triggered</th>
+        <th>Mandatory Field Protocol</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong><code>[GO]</code></strong></td>
+        <td>Emerald Green (<code>#16a34a</code>)</td>
+        <td>Current timestamp and at least <code>N</code> contiguous hours satisfy all task thresholds.</td>
+        <td>Authorize work permit. Confirm crew completion before the displayed safe window end time.</td>
+      </tr>
+      <tr>
+        <td><strong><code>[DELAY]</code></strong></td>
+        <td>Amber Warning (<code>#d97706</code>)</td>
+        <td>Current hour violates one or more limits, but a valid contiguous window opens later today.</td>
+        <td>Hold climb/dispatch. Stage equipment and schedule execution for the recommended start time.</td>
+      </tr>
+      <tr>
+        <td><strong><code>[NO-GO]</code></strong></td>
+        <td>Crimson Red (<code>#dc2626</code>)</td>
+        <td>Severe weather prevents any contiguous safe window of required duration across the horizon.</td>
+        <td>Suspend operation. Open the What-If Explorer to evaluate alternative shifts or days.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 id="fsec-2-3">2.3 Field Safety Alerts &amp; Compliance Rules</h3>
+  <div class="alert alert-caution">
+    <div class="alert-title">Mandatory Rule: Lightning &amp; Gust Overrides</div>
+    If real-time lightning strikes are detected within 30 km or gusts exceed the task threshold during execution, technicians must abort and descend immediately regardless of earlier forecast windows.
+  </div>
+
+  <!-- SECTION 2: APPLICATION SCREENS -->
+  <div class="page-break"></div>
+  <div class="section-banner">
+    <h2 id="fsec-3">3. Section 2: Mobile Application Screens &amp; User Experience</h2>
+    <p>Visual walkthrough of the mobile interface designed for high-glare, gloved field operation.</p>
+  </div>
+
+  <h3 id="fsec-3-1">3.1 Screen 1: Park Header, Connectivity Badge &amp; Language Switcher</h3>
+  <ul>
+    <li><strong>Wind Park Header:</strong> Displays the active site (<code>Hardegsen Wind Park, DE (51.65°N, 9.83°E)</code>).</li>
+    <li><strong>Connectivity Status Badge:</strong> Live indicator showing <code>ONLINE</code> (green pill) when connected to the FastAPI backend, or <code>OFFLINE</code> (amber pill) when operating on cached telemetry.</li>
+    <li><strong>Language Selector:</strong> One-tap buttons for <code>EN</code> (English), <code>ES</code> (Spanish), and <code>DE</code> (German).</li>
+  </ul>
+
+  <h3 id="fsec-3-2">3.2 Screen 2: Role Switcher &amp; Task Selection Deck</h3>
+  <ul>
+    <li><strong>Role Switcher:</strong> Segmented toggle switching the workspace between <strong>Site Technician</strong> and <strong>Site Manager</strong>.</li>
+    <li><strong>Task Cards:</strong> Displays the tasks assigned to the active role along with each task's minimum continuous duration badge (<code>3h</code>, <code>5h</code>, <code>2h</code>, <code>4h</code>, <code>1h</code>).</li>
+  </ul>
+
+  <h3 id="fsec-3-3">3.3 Screen 3: Safety Decision Banner, Hazards &amp; AI Briefing</h3>
+  <pre><code>+-----------------------------------------------------------------------+
+|  DECISION: [ DELAY ]                        Required Window: 3h       |
+|  Recommended Safe Window: 12:00 UTC -> 17:00 UTC (5h contiguous)      |
++-----------------------------------------------------------------------+
+|  TRIGGERING HAZARDS AT CURRENT HOUR (08:00 UTC):                      |
+|   * Wind speed 12.0 m/s exceeds 10.0 m/s limit                        |
+|   * Lightning probability 25.0% exceeds 5.0% limit                    |
+|   * Humidity 88.0% exceeds 85.0% limit                                |
++-----------------------------------------------------------------------+
+|  AI SAFETY BRIEFING:                                                  |
+|  "DELAY advised for Blade Delamination Repair at Hardegsen Wind Park. |
+|   Morning storm front violates wind, lightning, and humidity limits.  |
+|   Wait for the verified 5-hour safe window opening at 12:00 UTC."     |
++-----------------------------------------------------------------------+</code></pre>
+
+  <h3 id="fsec-3-4">3.4 Screen 4: Interactive "What-If" Schedule Explorer</h3>
+  <p>
+    Located directly below the AI Safety Briefing, the <strong>What-If Schedule Explorer</strong> enables one-tap simulation of alternative start times (<code>+3h</code>, <code>+6h</code>, <code>+12h</code>):
+  </p>
+  <ul>
+    <li><strong><code>+3h Offset (11:00 UTC)</code>:</strong> Shows <code>DELAY</code> (1 violation remaining as storm clears).</li>
+    <li><strong><code>+6h Offset (14:00 UTC)</code>:</strong> Transitions to <code>GO</code> (0 violations; inside the 12:00–17:00 UTC calm window).</li>
+    <li><strong><code>+12h Offset (20:00 UTC)</code>:</strong> Evaluates evening wind pickup for night-shift feasibility.</li>
+  </ul>
+
+  <h3 id="fsec-3-5">3.5 Screen 5: Offline Mode &amp; Cached Forecast Banner</h3>
+  <div class="alert alert-warning">
+    <div class="alert-title">Offline Mode Active Banner</div>
+    When network connectivity is lost, the app displays: <code>OFFLINE MODE — Evaluating safety rules locally using cached forecast (Last Sync: UTC Timestamp)</code>. All task switching and What-If calculations continue uninterrupted.
+  </div>
+
+  <!-- SECTION 3: SOP WORKFLOWS -->
+  <div class="page-break"></div>
+  <div class="section-banner">
+    <h2 id="fsec-4">4. Section 3: Standard Operating Procedure (Step-by-Step Workflow)</h2>
+    <p>Field execution checklists for technicians and site managers.</p>
+  </div>
+
+  <h3 id="fsec-4-1">4.1 Pre-Climb Workflow for Site Technicians</h3>
+  <ol>
+    <li>Launch the <strong>HackSTEM Field Safety Assistant</strong> on the mobile device at the base of the turbine.</li>
+    <li>Confirm the active role is set to <strong>Site Technician</strong> and select the assigned maintenance task (e.g., <em>Blade Delamination Repair</em>).</li>
+    <li>Inspect the <strong>Decision Banner</strong>:
+      <ul>
+        <li>If <strong><code>GO</code></strong>: Record the safe window end time on the work permit and begin ascent.</li>
+        <li>If <strong><code>DELAY</code></strong>: Note the triggering hazards and wait until the recommended safe window start time.</li>
+        <li>If <strong><code>NO-GO</code></strong>: Do not climb; notify the Site Manager.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h3 id="fsec-4-2">4.2 Crane Dispatch &amp; What-If Workflow for Site Managers</h3>
+  <ol>
+    <li>Switch the role selector to <strong>Site Manager</strong> and select <em>Crane Operation (4h)</em> or <em>Major Corrective Maintenance (5h)</em>.</li>
+    <li>If current conditions report <strong><code>DELAY</code></strong> or <strong><code>NO-GO</code></strong>, scroll to the <strong>What-If Schedule Explorer</strong>.</li>
+    <li>Compare the <code>+3h</code>, <code>+6h</code>, and <code>+12h</code> candidate cards to identify the optimal mobilization slot with zero threshold violations.</li>
+  </ol>
+
+  <h3 id="fsec-4-3">4.3 Troubleshooting &amp; Field FAQ</h3>
+  <div class="alert alert-note">
+    <div class="alert-title">FAQ 1: Why does a task show DELAY when current wind seems calm?</div>
+    The engine checks the <strong>entire contiguous duration</strong> of the task. Even if hour 0 is calm, if a wind gust or lightning spike arrives in hour 2 of a 3-hour blade repair, the immediate window is marked unsafe to prevent stranding the crew mid-task.
+  </div>
+  <div class="alert alert-note">
+    <div class="alert-title">FAQ 2: How do I test Offline Mode during a demonstration?</div>
+    Tap the <strong>Simulate Offline</strong> toggle in the top right of the mobile header. The app immediately switches to the locally cached forecast and executes the on-device fallback evaluator.
+  </div>
+
+</body>
+</html>

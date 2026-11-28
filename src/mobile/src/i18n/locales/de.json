@@ -1,0 +1,21 @@
+{
+  "app_title": "Feld-Sicherheitsassistent",
+  "wind_farm": "Windpark Hardegsen",
+  "role_technician": "Servicetechniker",
+  "role_manager": "Standortleiter",
+  "status_go": "FREIGABE",
+  "status_delay": "VERZÖGERN",
+  "status_no_go": "KEINE FREIGABE",
+  "safe_window": "Sicheres Arbeitsfenster",
+  "offline_notice": "Offline-Modus aktiv - Betrieb mit zwischengespeicherter Vorhersage",
+  "assess_button": "Aufgabensicherheit bewerten",
+  "what_if_button": "Alternativen prüfen",
+  "tasks": {
+    "blade_delamination_repair": "Rotorblatt-Delaminationsreparatur (3h)",
+    "blade_replacement": "Rotorblattaustausch (5h)",
+    "tower_nacelle_inspection": "Turm- / Gondelinspektion (2h)",
+    "crane_operation": "Kranbetrieb (4h)",
+    "major_corrective_maintenance": "Größere Instandsetzung (5h)",
+    "site_access_authorization": "Standortzugangsgenehmigung (1h)"
+  }
+}

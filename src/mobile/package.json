@@ -1,0 +1,27 @@
+{
+  "name": "hackstem-field-safety-assistant",
+  "version": "1.0.0",
+  "description": "Mobile-first AI safety assistant for wind-farm technicians and site managers",
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "start:ci": "CI=1 expo start -c",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "test": "node tests/storage.test.js"
+  },
+  "dependencies": {
+    "expo": "^58.0.0",
+    "expo-splash-screen": "~58.0.14",
+    "i18next": "^23.11.5",
+    "react": "19.3.0",
+    "react-i18next": "^14.1.2",
+    "react-native": "0.88.1"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  },
+  "private": true
+}

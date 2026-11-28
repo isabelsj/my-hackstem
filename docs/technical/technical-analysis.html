@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Technical Analysis and Architecture Specification</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+    @page {
+      size: A4 portrait;
+      margin: 18mm 14mm 18mm 14mm;
+      @bottom-right {
+        content: "Page " counter(page);
+        font-family: 'Inter', sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+      }
+      @bottom-left {
+        content: "Siemens Energy HackSTEM Challenge • Technical Analysis & Architecture";
+        font-family: 'Inter', sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.55;
+      color: #1e293b;
+      background-color: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Cover Page */
+    .cover {
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 90vh;
+      padding: 40px 20px;
+    }
+
+    .badge-k8s {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: #e0f2fe;
+      color: #0369a1;
+      font-weight: 700;
+      font-size: 9pt;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 24px;
+    }
+
+    .cover h1 {
+      font-size: 28pt;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #0f172a;
+      margin: 0 0 16px 0;
+    }
+
+    .cover h1 span {
+      color: #326ce5;
+    }
+
+    .cover .subtitle {
+      font-size: 14pt;
+      font-weight: 400;
+      color: #475569;
+      margin-bottom: 40px;
+      line-height: 1.4;
+    }
+
+    .cover-meta {
+      border-top: 2px solid #e2e8f0;
+      padding-top: 24px;
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .meta-item {
+      font-size: 9.5pt;
+    }
+
+    .meta-label {
+      color: #64748b;
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 8pt;
+      letter-spacing: 0.05em;
+    }
+
+    .meta-val {
+      color: #0f172a;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Headings */
+    h2 {
+      font-size: 16pt;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+      margin-top: 28px;
+      margin-bottom: 14px;
+      page-break-after: avoid;
+    }
+
+    .section-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-top: 30px;
+      margin-bottom: 20px;
+      page-break-after: avoid;
+    }
+
+    .section-banner h2 {
+      color: #ffffff;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font-size: 16pt;
+    }
+
+    .section-banner p {
+      color: #93c5fd;
+      margin: 4px 0 0 0;
+      font-size: 9pt;
+    }
+
+    h3 {
+      font-size: 12pt;
+      font-weight: 600;
+      color: #1e3a8a;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      page-break-after: avoid;
+    }
+
+    h4 {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    ul, ol {
+      margin-top: 0;
+      margin-bottom: 12px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    /* Code & Terminal Blocks */
+    pre {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8pt;
+      line-height: 1.45;
+      padding: 12px 14px;
+      border-radius: 6px;
+      border-left: 4px solid #38bdf8;
+      margin: 10px 0 14px 0;
+      page-break-inside: avoid;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      white-space: pre-wrap !important;
+      word-wrap: break-word !important;
+      word-break: break-all !important;
+      overflow-wrap: anywhere !important;
+      overflow: visible !important;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 5px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+    }
+
+    pre code {
+      background-color: transparent;
+      color: inherit;
+      padding: 0;
+      border: none;
+      font-size: inherit;
+      white-space: pre-wrap !important;
+      word-break: break-all !important;
+      overflow-wrap: anywhere !important;
+    }
+
+    /* Semantic Alert Boxes */
+    .alert {
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 14px 0;
+      font-size: 9pt;
+      page-break-inside: avoid;
+      border-left: 4px solid;
+    }
+
+    .alert-warning {
+      background-color: #fffbeb;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .alert-important {
+      background-color: #fef2f2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .alert-note {
+      background-color: #f0f9ff;
+      border-color: #0284c7;
+      color: #075985;
+    }
+
+    .alert-caution {
+      background-color: #fef2f2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .alert-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      font-size: 8pt;
+      letter-spacing: 0.05em;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 8.6pt;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #1e293b;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    /* ASCII Diagrams */
+    .diagram-box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.2pt;
+      line-height: 1.35;
+      color: #0f172a;
+      margin: 12px 0;
+      page-break-inside: avoid;
+      white-space: pre;
+      overflow: visible !important;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    /* Table of Contents */
+    .toc {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 18px 24px;
+      margin-bottom: 20px;
+      page-break-after: always;
+      font-size: 9pt;
+    }
+
+    .toc h2 {
+      margin-top: 0;
+      font-size: 14pt;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .toc-item {
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+
+    .toc-sublist {
+      list-style: none;
+      padding-left: 18px;
+      margin-top: 3px;
+      margin-bottom: 6px;
+    }
+
+    .toc-subitem {
+      font-weight: 400;
+      color: #475569;
+      margin-bottom: 2.5px;
+      line-height: 1.4;
+    }
+
+    .toc a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    @media print {
+      * {
+        overflow: visible !important;
+        overflow-x: visible !important;
+      }
+      ::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+      }
+    }
+    </style>
+</head>
+<body>
+
+  <!-- COVER PAGE -->
+  <div class="cover">
+    <div class="badge-k8s">Siemens Energy HackSTEM Series • Technical Report</div>
+    <h1>Technical Analysis and <span>Architecture Specification</span></h1>
+    <div class="subtitle">
+      AI-Powered, Mobile-First Field Safety Assistant for Wind-Farm Operations with Multi-Horizon Weather Ingestion, Deterministic Safety Rules Engine, and Offline-First Resilience
+    </div>
+
+    <div class="cover-meta">
+      <div class="meta-item">
+        <div class="meta-label">Challenge &amp; Sponsor</div>
+        <div class="meta-val">Siemens Energy HackSTEM AI Safety Challenge</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Weather Telemetry Source</div>
+        <div class="meta-val">Siemens MyWeather&amp;Energy Multi-Horizon API</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Backend Architecture</div>
+        <div class="meta-val">Python 3.10+ / FastAPI / Pydantic v2 / Hybrid AI</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Mobile Client Stack</div>
+        <div class="meta-val">React Native 0.88 / Expo SDK 58 / TypeScript 6</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Safety Evaluation Engine</div>
+        <div class="meta-val">Deterministic Sliding-Window + LLM Explainability</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Connectivity &amp; Localization</div>
+        <div class="meta-val">Offline-First Local Cache • Trilingual (EN / ES / DE)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <h2>General Index</h2>
+    <ul class="toc-list">
+      <li class="toc-item"><a href="#sec-1">1. Executive Summary &amp; Operational Context</a>
+        <ul class="toc-sublist">
+          <li class="toc-subitem"><a href="#sec-1-1">1.1 Problem Statement in Wind-Farm Field Operations</a></li>
+          <li class="toc-subitem"><a href="#sec-1-2">1.2 Architectural Objectives &amp; Pivotal Safety Question</a></li>
+          <li class="toc-subitem"><a href="#sec-1-3">1.3 Critical Engineering Guardrails</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a href="#sec-2">2. Section 1: Functional &amp; Non-Functional Requirements</a>
+        <ul class="toc-sublist">
+          <li class="toc-subitem"><a href="#sec-2-1">2.1 Key Stakeholder Roles (Site Technician &amp; Site Manager)</a></li>
+          <li class="toc-subitem"><a href="#sec-2-2">2.2 Meteorological Ingestion Parameters (MyWeather&amp;Energy API)</a></li>
+          <li class="toc-subitem"><a href="#sec-2-3">2.3 Non-Functional Requirements &amp; Service Level Targets</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a href="#sec-3">3. Section 2: System Architecture &amp; Monorepo Topology</a>
+        <ul class="toc-sublist">
+          <li class="toc-subitem"><a href="#sec-3-1">3.1 Decoupled End-to-End Architecture Diagram</a></li>
+          <li class="toc-subitem"><a href="#sec-3-2">3.2 Modular Monorepo Structure</a></li>
+          <li class="toc-subitem"><a href="#sec-3-3">3.3 Data Ingestion &amp; Normalization Pipeline</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a href="#sec-4">4. Section 3: Deterministic Safety Rules Engine &amp; Hybrid AI</a>
+        <ul class="toc-sublist">
+          <li class="toc-subitem"><a href="#sec-4-1">4.1 Activity-Specific Safety Threshold Matrix</a></li>
+          <li class="toc-subitem"><a href="#sec-4-2">4.2 Contiguous Sliding-Window Evaluation Algorithm</a></li>
+          <li class="toc-subitem"><a href="#sec-4-3">4.3 Hybrid AI Safety Advisor &amp; What-If Schedule Explorer</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a href="#sec-5">5. Section 4: REST API Contracts, Mobile Client &amp; Offline Sync</a>
+        <ul class="toc-sublist">
+          <li class="toc-subitem"><a href="#sec-5-1">5.1 FastAPI Endpoint Specification &amp; JSON Payloads</a></li>
+          <li class="toc-subitem"><a href="#sec-5-2">5.2 Offline-First Caching &amp; On-Device Fallback Evaluator</a></li>
+          <li class="toc-subitem"><a href="#sec-5-3">5.3 Containerized Deployment &amp; Verification Suite</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 1. EXECUTIVE SUMMARY -->
+  <h2 id="sec-1">1. Executive Summary &amp; Operational Context</h2>
+  <p>
+    In renewable energy infrastructure, field technicians and wind-farm site managers operate in hazardous, geographically isolated environments. Severe meteorological events—such as lightning strikes, high wind gusts, heavy precipitation, high humidity during composite curing, and extreme temperature fluctuations—pose immediate threats to human life and risk catastrophic damage to multi-million-euro turbine assets.
+  </p>
+  <p>
+    This technical report details the architecture, mathematical threshold algorithms, data contracts, and offline synchronization design of the <strong>AI-Powered Field Safety Assistant</strong> built for the <strong>Siemens Energy HackSTEM Challenge</strong>.
+  </p>
+
+  <h3 id="sec-1-1">1.1 Problem Statement in Wind-Farm Field Operations</h3>
+  <p>
+    Standard meteorological portals provide raw forecast charts (wind curves, pressure maps, rain percentages) that require manual interpretation by technicians wearing heavy Personal Protective Equipment (PPE) at the base of a turbine. Interpreting whether a 3-hour blade repair or a 4-hour crane lift can complete safely before a lightning front arrives introduces cognitive load and human error.
+  </p>
+
+  <h3 id="sec-1-2">1.2 Architectural Objectives &amp; Pivotal Safety Question</h3>
+  <p>
+    The entire system architecture is engineered to answer one fundamental operational question with deterministic precision and natural-language clarity:
+  </p>
+  <div class="alert alert-note">
+    <div class="alert-title">Core Operational Mandate</div>
+    <strong>"Can I safely perform this task, at this place, at this time?"</strong> — And if not, when is the next contiguous safe working window?
+  </div>
+
+  <h3 id="sec-1-3">1.3 Critical Engineering Guardrails</h3>
+  <div class="alert alert-important">
+    <div class="alert-title">Guardrail 1: Zero AI Hallucination on Life-Safety Thresholds</div>
+    Go / No-Go / Delay determinations are computed exclusively by a deterministic Python/TypeScript rules engine against strict numeric thresholds. The AI reasoning layer never overrides a threshold violation; it translates deterministic violations and forecast trends into actionable field briefings.
+  </div>
+  <div class="alert alert-warning">
+    <div class="alert-title">Guardrail 2: Contiguous Working Window Enforcement</div>
+    A task requiring 5 continuous hours (e.g., Blade Replacement) must satisfy every meteorological threshold for 5 consecutive hourly slots. Isolated 1-hour calm intervals are rejected to prevent stranding technicians mid-operation.
+  </div>
+
+  <!-- SECTION 1: REQUIREMENTS -->
+  <div class="page-break"></div>
+  <div class="section-banner">
+    <h2 id="sec-2">2. Section 1: Functional &amp; Non-Functional Requirements</h2>
+    <p>Engineering synthesis of stakeholder roles, meteorological telemetry variables, and field resilience targets.</p>
+  </div>
+
+  <h3 id="sec-2-1">2.1 Key Stakeholder Roles (Site Technician &amp; Site Manager)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Stakeholder Role</th>
+        <th>Operational Scope</th>
+        <th>Primary System Capabilities Required</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Site Technician</strong></td>
+        <td>Hands-on turbine execution: Blade Delamination Repair, Blade Replacement, Tower &amp; Nacelle Inspection.</td>
+        <td>Instant <code>GO</code> / <code>DELAY</code> / <code>NO-GO</code> badge, exact contiguous safe window timestamps, triggering hazard alerts, and full offline functionality.</td>
+      </tr>
+      <tr>
+        <td><strong>Site Manager</strong></td>
+        <td>Park-wide coordination: Crane Operation, Major Corrective Maintenance, Site Access Authorization.</td>
+        <td>Multi-horizon risk visibility, <em>What-If</em> schedule offset simulator (<code>+3h</code>, <code>+6h</code>, <code>+12h</code>), and prevent abortive crane mobilizations.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 id="sec-2-2">2.2 Meteorological Ingestion Parameters (MyWeather&amp;Energy API)</h3>
+  <p>
+    The backend ingestion service normalizes multi-horizon hourly forecast payloads from the <strong>Siemens MyWeather&amp;Energy API</strong> into strongly typed Pydantic v2 models:
+  </p>
+  <ul>
+    <li><strong>Mean Wind Speed (<code>wind_speed_ms</code>):</strong> Sustained wind velocity in <code>m/s</code> measured at hub/working elevation.</li>
+    <li><strong>Wind Gusts (<code>wind_gust_ms</code>):</strong> Peak transient wind gust velocity in <code>m/s</code> critical for crane stability and suspended loads.</li>
+    <li><strong>Lightning Probability (<code>lightning_prob_pct</code>):</strong> Percentage probability (<code>0% - 100%</code>) of electrical storm activity.</li>
+    <li><strong>Precipitation Rate (<code>precipitation_mm_h</code>):</strong> Rainfall/icing intensity in <code>mm/h</code> affecting composite resin curing and slip hazards.</li>
+    <li><strong>Air Temperature (<code>temperature_c</code>):</strong> Ambient temperature in <code>°C</code> at <code>2 m</code> / nacelle height (enforcing <code>min_temp_c</code> and <code>max_temp_c</code> bounds).</li>
+    <li><strong>Relative Humidity (<code>humidity_pct</code>):</strong> Atmospheric moisture percentage (<code>0% - 100%</code>), critical for epoxy/fiberglass delamination repairs.</li>
+  </ul>
+
+  <h3 id="sec-2-3">2.3 Non-Functional Requirements &amp; Service Level Targets</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Dimension</th>
+        <th>Target Metric</th>
+        <th>Architectural Implementation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Evaluation Latency</strong></td>
+        <td><code>&lt; 50 ms</code> (Local) / <code>&lt; 200 ms</code> (API)</td>
+        <td>Vector-free O(N) sliding window over 48-hour forecast arrays.</td>
+      </tr>
+      <tr>
+        <td><strong>Offline Availability</strong></td>
+        <td><code>100%</code> core evaluation offline</td>
+        <td>Local forecast cache + isomorphic TypeScript fallback evaluator on mobile.</td>
+      </tr>
+      <tr>
+        <td><strong>LLM Cost Control</strong></td>
+        <td><code>&gt; 90%</code> token reduction</td>
+        <td>Deterministic rules run first; structured narrative synthesis runs only on demand.</td>
+      </tr>
+      <tr>
+        <td><strong>Localization (i18n)</strong></td>
+        <td>3 Languages (<code>EN</code>, <code>ES</code>, <code>DE</code>)</td>
+        <td>Default English UI with instant runtime switching to Spanish and German.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 2: SYSTEM ARCHITECTURE -->
+  <div class="page-break"></div>
+  <div class="section-banner">
+    <h2 id="sec-3">3. Section 2: System Architecture &amp; Monorepo Topology</h2>
+    <p>Decoupled client-server topology with offline-first state synchronization and Docs-as-Code automation.</p>
+  </div>
+
+  <h3 id="sec-3-1">3.1 Decoupled End-to-End Architecture Diagram</h3>
+  <div class="diagram-box">+-----------------------------------------------------------------------------------+
+|                        HACKSTEM AI FIELD SAFETY ARCHITECTURE                      |
++-----------------------------------------------------------------------------------+
+|                                                                                   |
+|  +-----------------------------------+      +----------------------------------+  |
+|  | Siemens Energy                    |      | AI Reasoning &amp; Explainer Layer   |  |
+|  | MyWeather&amp;Energy Forecast API     |      | (Contextual Briefing &amp; What-If)  |  |
+|  +-----------------+-----------------+      +----------------+-----------------+  |
+|                    | Multi-Horizon JSON                      |                    |
+|                    v                                         v                    |
+|  +-----------------------------------------------------------+-----------------+  |
+|  |                     FastAPI Backend Service (Python 3.10+)                  |  |
+|  |  - Weather Ingestion &amp; Pydantic v2 Normalization (weather_client.py)        |  |
+|  |  - Deterministic Safety Rules Engine (safety_evaluator.py)                  |  |
+|  |  - Contiguous Sliding-Window Calculator (GO / DELAY / NO-GO)                |  |
+|  |  - What-If Schedule Offset Simulator (+3h, +6h, +12h comparisons)           |  |
+|  +-------------------------------------+---------------------------------------+  |
+|                                        | REST / JSON (/api/v1/*)                  |
+|                                        v                                          |
+|  +-----------------------------------------------------------------------------+  |
+|  |                 React Native (Expo SDK 58) Mobile Client                    |  |
+|  |  - Role-Based Viewport (Site Technician vs. Site Manager)                   |  |
+|  |  - High-Contrast Decision Banner + Triggering Hazard Breakdown              |  |
+|  |  - Offline-First Cache (forecastCache.ts) + Local Fallback Rules Engine     |  |
+|  |  - Multi-Language i18n Engine (English Default, Spanish, German)            |  |
+|  +-----------------------------------------------------------------------------+  |
++-----------------------------------------------------------------------------------+</div>
+
+  <h3 id="sec-3-2">3.2 Modular Monorepo Structure</h3>
+  <pre><code>my-hackstem/
+├── docs/                                # Docs-as-Code: Editorial HTML5 + PDF deliverables
+│   ├── technical/                       # Technical Analysis &amp; Architecture (.md, .html, .pdf)
+│   ├── functional/                      # Functional Analysis &amp; User Manual (.md, .html, .pdf)
+│   └── presentation/                    # Pitch Presentation Slides 16:9 (.md, .html, .pdf)
+├── scripts/
+│   ├── generate_html_pdf.py             # Zero-LaTeX HTML5/CSS3 + Headless Chrome + pypdf compiler
+│   └── build-docs.sh                    # Automated CLI documentation build entrypoint
+├── src/
+│   ├── backend/                         # Python FastAPI backend service
+│   │   ├── app/
+│   │   │   ├── main.py                  # FastAPI routes (/health, /api/v1/tasks, /weather, /safety)
+│   │   │   ├── models/domain.py         # Pydantic v2 schemas &amp; threshold data contracts
+│   │   │   └── services/                # weather_client.py, safety_evaluator.py, llm_explainer.py
+│   │   └── tests/                       # Pytest unit &amp; API integration test suite
+│   └── mobile/                          # React Native (Expo SDK 58) mobile application
+│       ├── App.tsx                      # Main interactive mobile UI with offline &amp; What-If views
+│       └── src/                         # i18n (EN/ES/DE), offline cache, and local fallback engine
+├── deploy/                              # Docker &amp; Docker Compose configuration
+└── openspec/                            # OpenSpec specifications and change history</code></pre>
+
+  <h3 id="sec-3-3">3.3 Data Ingestion &amp; Normalization Pipeline</h3>
+  <p>
+    The module <code>src/backend/app/services/weather_client.py</code> abstracts external API calls behind a deterministic normalization contract. Every hourly datapoint is validated for unit consistency (converting knots or <code>km/h</code> to <code>m/s</code> when needed, clamping probability ranges to <code>0..100%</code>) and paired with an offline fixture generator simulating realistic wind-park weather fronts (morning storm clearing into an afternoon safe window).
+  </p>
+
+  <!-- SECTION 3: RULES ENGINE & HYBRID AI -->
+  <div class="page-break"></div>
+  <div class="section-banner">
+    <h2 id="sec-4">4. Section 3: Deterministic Safety Rules Engine &amp; Hybrid AI</h2>
+    <p>Threshold profiles, contiguous window evaluation algorithm, and natural-language risk explainability.</p>
+  </div>
+
+  <h3 id="sec-4-1">4.1 Activity-Specific Safety Threshold Matrix</h3>
+  <p>
+    Each operational task defines strict meteorological upper and lower bounds in <code>src/backend/app/services/safety_evaluator.py</code>:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Task ID &amp; Name</th>
+        <th>Role</th>
+        <th>Min Window</th>
+        <th>Max Wind</th>
+        <th>Max Gust</th>
+        <th>Max Lightning</th>
+        <th>Max Precip</th>
+        <th>Temp / Humidity</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Blade Delamination Repair</strong><br><code>blade_repair</code></td>
+        <td>Technician</td>
+        <td><code>3 h</code></td>
+        <td><code>10.0 m/s</code></td>
+        <td><code>12.0 m/s</code></td>
+        <td><code>5.0%</code></td>
+        <td><code>1.0 mm/h</code></td>
+        <td><code>5°C .. 35°C</code><br><code>&lt;= 85% RH</code></td>
+      </tr>
+      <tr>
+        <td><strong>Blade Replacement</strong><br><code>blade_replacement</code></td>
+        <td>Technician</td>
+        <td><code>5 h</code></td>
+        <td><code>8.0 m/s</code></td>
+        <td><code>10.0 m/s</code></td>
+        <td><code>2.0%</code></td>
+        <td><code>0.0 mm/h</code></td>
+        <td><code>0°C .. 35°C</code><br><code>&lt;= 95% RH</code></td>
+      </tr>
+      <tr>
+        <td><strong>Tower / Nacelle Inspection</strong><br><code>tower_inspection</code></td>
+        <td>Technician</td>
+        <td><code>2 h</code></td>
+        <td><code>12.0 m/s</code></td>
+        <td><code>15.0 m/s</code></td>
+        <td><code>5.0%</code></td>
+        <td><code>2.0 mm/h</code></td>
+        <td><code>-5°C .. 38°C</code><br><code>&lt;= 95% RH</code></td>
+      </tr>
+      <tr>
+        <td><strong>Crane Operation</strong><br><code>crane_operation</code></td>
+        <td>Manager</td>
+        <td><code>4 h</code></td>
+        <td><code>9.0 m/s</code></td>
+        <td><code>11.0 m/s</code></td>
+        <td><code>1.0%</code></td>
+        <td><code>0.5 mm/h</code></td>
+        <td><code>-5°C .. 35°C</code><br><code>&lt;= 95% RH</code></td>
+      </tr>
+      <tr>
+        <td><strong>Major Corrective Maint.</strong><br><code>major_maintenance</code></td>
+        <td>Manager</td>
+        <td><code>5 h</code></td>
+        <td><code>10.0 m/s</code></td>
+        <td><code>12.0 m/s</code></td>
+        <td><code>3.0%</code></td>
+        <td><code>1.0 mm/h</code></td>
+        <td><code>-5°C .. 35°C</code><br><code>&lt;= 95% RH</code></td>
+      </tr>
+      <tr>
+        <td><strong>Site Access Authorization</strong><br><code>site_access</code></td>
+        <td>Manager</td>
+        <td><code>1 h</code></td>
+        <td><code>15.0 m/s</code></td>
+        <td><code>18.0 m/s</code></td>
+        <td><code>10.0%</code></td>
+        <td><code>5.0 mm/h</code></td>
+        <td><code>-10°C .. 40°C</code><br><code>&lt;= 100% RH</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 id="sec-4-2">4.2 Contiguous Sliding-Window Evaluation Algorithm</h3>
+  <p>
+    Given a forecast series <code>F = [p_0, p_1, ..., p_n]</code> starting at the requested evaluation index <code>s</code> and a task requiring <code>D = min_duration_hours</code>:
+  </p>
+  <pre><code>def evaluate_task_safety(task_id: str, forecast: List[WeatherForecastPoint], start_index: int = 0):
+    task = TASK_PROFILES[task_id]
+    required_slots = task.min_duration_hours
+    active_points = forecast[start_index:]
+
+    # 1. Check each hourly slot for threshold violations
+    slot_violations = [check_point_violations(pt, task) for pt in active_points]
+
+    # 2. Scan for all contiguous safe windows of length >= required_slots
+    safe_windows = find_contiguous_safe_windows(active_points, slot_violations, required_slots)
+
+    # 3. Classify Decision:
+    # - GO:    First safe window starts immediately at active_points[0]
+    # - DELAY: Immediate slot has violations, but a valid safe window exists later in horizon
+    # - NO-GO: Zero contiguous windows of length >= required_slots exist in the forecast horizon</code></pre>
+
+  <h3 id="sec-4-3">4.3 Hybrid AI Safety Advisor &amp; What-If Schedule Explorer</h3>
+  <p>
+    The service <code>src/backend/app/services/llm_explainer.py</code> receives the deterministic output (<code>SafetyDecision</code>, active violations, and discovered <code>SafeWindow</code> array) and generates a human-centered briefing:
+  </p>
+  <ul>
+    <li><strong>Contextual Risk Explanation:</strong> Explains which specific parameters failed at the current timestamp and by how much (e.g., <em>"Wind speed 12.0 m/s exceeds 10.0 m/s limit; Lightning probability 25.0% exceeds 5.0% limit"</em>).</li>
+    <li><strong>Proactive Rescheduling Advice:</strong> Points the crew directly to the next contiguous safe window (e.g., <em>"Recommended safe working window: 12:00 UTC to 17:00 UTC (5h continuous)"</em>).</li>
+    <li><strong>What-If Schedule Simulator:</strong> Evaluates multiple candidate time offsets (<code>+3h</code>, <code>+6h</code>, <code>+12h</code>) in a single request, ranking alternative shifts by decision status and violation count.</li>
+  </ul>
+
+  <!-- SECTION 4: API, OFFLINE & DEPLOYMENT -->
+  <div class="page-break"></div>
+  <div class="section-banner">
+    <h2 id="sec-5">5. Section 4: REST API Contracts, Mobile Client &amp; Offline Sync</h2>
+    <p>FastAPI endpoint specifications, offline resilience architecture, and containerized verification.</p>
+  </div>
+
+  <h3 id="sec-5-1">5.1 FastAPI Endpoint Specification &amp; JSON Payloads</h3>
+  <pre><code># 1. Evaluate Safety for a Specific Operational Task
+POST /api/v1/safety/evaluate
+Content-Type: application/json
+{
+  "task_id": "blade_repair",
+  "location": "Hardegsen Wind Park, DE",
+  "start_hour_offset": 0
+}
+
+# Response (200 OK):
+{
+  "task_id": "blade_repair",
+  "task_name": "Blade Delamination Repair",
+  "role": "technician",
+  "decision": "DELAY",
+  "required_duration_hours": 3,
+  "recommended_window": {
+    "start_time": "2026-12-03T12:00:00Z",
+    "end_time": "2026-12-03T17:00:00Z",
+    "duration_hours": 5
+  },
+  "triggering_violations": [
+    "Wind speed 12.0 m/s exceeds 10.0 m/s limit",
+    "Lightning probability 25.0% exceeds 5.0% limit",
+    "Humidity 88.0% exceeds 85.0% limit"
+  ],
+  "ai_explanation": "DELAY advised for Blade Delamination Repair at Hardegsen Wind Park, DE. Current conditions violate safety limits. Postpone execution until the next verified 5h safe window from 2026-12-03T12:00:00Z to 2026-12-03T17:00:00Z."
+}</code></pre>
+
+  <h3 id="sec-5-2">5.2 Offline-First Caching &amp; On-Device Fallback Evaluator</h3>
+  <p>
+    Wind turbine technicians frequently lose cellular connectivity inside steel towers or offshore bases. The mobile client (<code>src/mobile/src/storage/forecastCache.ts</code>) implements a two-tier resilience pattern:
+  </p>
+  <ol>
+    <li><strong>Proactive Forecast Caching:</strong> Whenever the app fetches a forecast from FastAPI, it persists the normalized 24h/48h telemetry array and UTC synchronization timestamp locally.</li>
+    <li><strong>Isomorphic On-Device Evaluation:</strong> When offline (or when the user toggles <em>Simulate Offline</em>), the mobile app loads the cached forecast and executes the local TypeScript rules engine, delivering identical <code>GO / DELAY / NO-GO</code> and <em>What-If</em> results with an explicit <code>OFFLINE MODE</code> status banner.</li>
+  </ol>
+
+  <h3 id="sec-5-3">5.3 Containerized Deployment &amp; Verification Suite</h3>
+  <pre><code># Run Backend Unit &amp; API Integration Tests (Pytest)
+cd src/backend &amp;&amp; .venv/bin/pytest -v
+
+# Launch Containerized Backend via Docker Compose
+docker compose -f deploy/docker-compose.yml up --build -d
+
+# Compile All Editorial HTML5 &amp; PDF Deliverables (Zero-LaTeX Pipeline)
+bash scripts/build-docs.sh</code></pre>
+
+</body>
+</html>

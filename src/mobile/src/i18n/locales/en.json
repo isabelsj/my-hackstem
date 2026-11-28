@@ -1,0 +1,21 @@
+{
+  "app_title": "Field Safety Assistant",
+  "wind_farm": "Hardegsen Wind Farm",
+  "role_technician": "Site Technician",
+  "role_manager": "Site Manager",
+  "status_go": "GO",
+  "status_delay": "DELAY",
+  "status_no_go": "NO-GO",
+  "safe_window": "Safe Working Window",
+  "offline_notice": "Offline Mode Active - Operating with cached forecast",
+  "assess_button": "Assess Task Safety",
+  "what_if_button": "Explore What-If Alternatives",
+  "tasks": {
+    "blade_delamination_repair": "Blade Delamination Repair (3h)",
+    "blade_replacement": "Blade Replacement (5h)",
+    "tower_nacelle_inspection": "Tower / Nacelle Inspection (2h)",
+    "crane_operation": "Crane Operation (4h)",
+    "major_corrective_maintenance": "Major Corrective Maintenance (5h)",
+    "site_access_authorization": "Site Access Authorization (1h)"
+  }
+}

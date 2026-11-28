@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Wind Farm Safety Assistant",
+    "slug": "hackstem-safety-assistant",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#006478"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.siemensenergy.hackstem.safety"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#006478"
+      },
+      "package": "com.siemensenergy.hackstem.safety"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen"
+      ]
+    ]
+  }
+}

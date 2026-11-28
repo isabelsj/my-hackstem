@@ -1,0 +1,21 @@
+{
+  "app_title": "Asistente de Seguridad en Campo",
+  "wind_farm": "Parque Eólico Hardegsen",
+  "role_technician": "Técnico de Campo",
+  "role_manager": "Responsable de Parque",
+  "status_go": "AUTORIZADO",
+  "status_delay": "RETRASAR",
+  "status_no_go": "NO AUTORIZADO",
+  "safe_window": "Ventana de Trabajo Segura",
+  "offline_notice": "Modo Sin Conexión - Operando con predicción en caché",
+  "assess_button": "Evaluar Seguridad de la Tarea",
+  "what_if_button": "Explorar Alternativas",
+  "tasks": {
+    "blade_delamination_repair": "Reparación de Delaminación en Pala (3h)",
+    "blade_replacement": "Sustitución de Pala (5h)",
+    "tower_nacelle_inspection": "Inspección de Torre / Góndola (2h)",
+    "crane_operation": "Operación de Grúa (4h)",
+    "major_corrective_maintenance": "Mantenimiento Correctivo Mayor (5h)",
+    "site_access_authorization": "Autorización de Acceso al Parque (1h)"
+  }
+}
